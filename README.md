@@ -99,3 +99,9 @@ Desde el enlace publicado en claude.ai el modo Prodigy no funciona: la página n
 registro de máquinas y PLC, decisiones de mantenimiento, reclamación de cliente, simulacro de caída de una planta y
 capa de agentes. Reutiliza el núcleo (`assets/js/core.js`) y vive en `assets/hornalba/`. Español e inglés.
 
+## Supermercados con capa agéntica sobre AS400 (Valdelinde)
+
+`valdelinde.html` es la consola de supermercados con el ERP y el almacén sobre un IBM i (AS400), para una empresa ficticia.
+Añade un orquestador de agentes con tres escenarios (rotura de stock, pedido de hostelería y oferta de fin de semana),
+una consola técnica simulada de cada llamada y la capa agéntica con su catálogo de servicios. Vive en `assets/valdelinde/`;
+reutiliza el núcleo y las escenas de `assets/js/`. Español e inglés.

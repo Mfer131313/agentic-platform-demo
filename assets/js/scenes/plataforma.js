@@ -325,7 +325,7 @@
     o.push(svg.head(trunkX, py + ph + 1, 'up', 'arch-head'));
     const sysT = wrapLines(SYSTEMS_TITLE, trunkX - P0 - 16, 11.5, 600, 1);
     o.push(svg.text(P0, busY - 10, sysT[0], 'arch-sys-t'));
-    o.push(svg.text(trunkX + 10, busY - 10, 'Conectores · API o réplica de base de datos de solo lectura', 'arch-note'));
+    o.push(svg.text(trunkX + 10, busY - 10, A.connectors || 'Conectores · API o réplica de base de datos de solo lectura', 'arch-note'));
 
     const H = ty + th + P0;
     return `<svg class="arch-svg is-wide" data-llm="${st.llm}" data-deploy="${st.deploy}" viewBox="0 0 ${W} ${r1(H)}" width="${W}" height="${r1(H)}" role="img" aria-label="${esc(ariaText(st))}">${back.join('')}${o.join('')}</svg>`;
@@ -424,7 +424,7 @@
     const gx = P0;
     const gwid = W - 2 * P0;
     const gTitle = wrapLines(SYSTEMS_TITLE, gwid - 24, 11.5, 600, 2);
-    const gSub = wrapLines('Conectores por API o réplica de base de datos de solo lectura', gwid - 24, 11, 400, 2);
+    const gSub = wrapLines(A.connectors || 'Conectores por API o réplica de base de datos de solo lectura', gwid - 24, 11, 400, 2);
     const gHead = 12 + gTitle.length * 15 + gSub.length * 14 + 8;
     const tileW = (gwid - 20 - 8) / 2;
     const tiles = TILES.map((t) => ({ t, nl: wrapLines(t.name, tileW - 38, 12, 600, 2), dl: wrapLines(t.text, tileW - 20, 11, 400, 4) }));

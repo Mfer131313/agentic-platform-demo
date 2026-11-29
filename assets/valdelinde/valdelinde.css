@@ -1,0 +1,69 @@
+/* Valdelinde · color corporativo, orquestador, capa agéntica y consola IBM i. */
+:root { --font-head: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; --vd-term-bg: #14181A; --vd-term-ink: #CFE8D4; }
+
+/* Consola IBM i / IWS */
+.vd-console { margin-top: 10px; border: 1px solid #2A3236; border-radius: 10px; background: var(--vd-term-bg); overflow: hidden; }
+.vd-console-head { display: flex; align-items: center; gap: 8px; padding: 7px 12px; color: #E6ECEA; font-size: var(--fs-sm); font-weight: 600; border-bottom: 1px solid #2A3236; }
+.vd-console-head span { flex: 1; min-width: 0; }
+.vd-console.has-writes .vd-console-head { color: #FFD9A0; }
+.vd-copy { background: transparent; border: 1px solid #44505A; border-radius: 6px; color: inherit; font: inherit; font-size: var(--fs-xs); padding: 2px 9px; cursor: pointer; }
+.vd-copy:hover { background: #222A2E; }
+.vd-term { margin: 0; padding: 10px 12px; max-height: 260px; overflow: auto; color: var(--vd-term-ink); font-family: var(--font-mono); font-size: 11.5px; line-height: 1.65; white-space: pre; tab-size: 2; }
+.approval .vd-console { margin-top: 0; }
+
+/* Orquestador */
+.vd-chat { display: flex; flex-direction: column; gap: 14px; max-width: 1080px; }
+.vd-msg { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 10px; align-items: start; }
+.vd-msg.is-user { grid-template-columns: minmax(0, 1fr) 32px; }
+.vd-msg.is-user .vd-avatar { order: 2; }
+.vd-msg.is-user .vd-bubble { justify-self: end; max-width: 720px; background: var(--cn-green-50); border-color: var(--cn-green-200); }
+.vd-avatar { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--cn-green); color: #fff; }
+.vd-msg.is-user .vd-avatar { background: var(--card); color: var(--cn-green); border: 1px solid var(--cn-green-200); }
+.vd-bubble { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; min-width: 0; }
+.vd-bubble > * + * { margin-top: 12px; }
+.vd-bubble p { margin-bottom: 0; }
+.vd-run-head { display: flex; flex-direction: column; gap: 2px; }
+.vd-label { display: flex; align-items: center; gap: 6px; font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--slate); }
+.vd-label + div { margin-top: 6px; }
+.vd-view > * + * { margin-top: 12px; }
+.vd-kpis { margin-top: 0; }
+.vd-block { display: block; }
+.vd-bad { color: var(--cn-red); font-weight: 600; }
+.vd-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.vd-card { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: left; padding: 14px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--card); color: var(--ink); font: inherit; cursor: pointer; transition: border-color .15s, box-shadow .15s, transform .15s; }
+.vd-card:hover { border-color: var(--cn-green); box-shadow: 0 4px 14px rgba(0, 0, 0, .07); transform: translateY(-1px); }
+.vd-card:disabled { opacity: .55; cursor: default; transform: none; box-shadow: none; }
+.vd-card-icon { color: var(--cn-green); }
+.vd-card-kicker { font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--cn-green); }
+.vd-card-title { font-family: var(--font-head); font-weight: 700; font-size: var(--fs-md); }
+.vd-card-desc { font-size: var(--fs-sm); color: var(--slate); }
+.vd-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.vd-option { text-align: left; font: inherit; color: var(--ink); background: var(--card); border: 2px solid var(--line); border-radius: 12px; padding: 14px; cursor: pointer; display: flex; flex-direction: column; gap: 8px; }
+.vd-option:hover:not(:disabled) { border-color: var(--cn-green-200); }
+.vd-option.is-selected { border-color: var(--cn-green); background: var(--cn-green-50); }
+.vd-option:disabled { cursor: default; }
+.vd-option:disabled:not(.is-selected) { opacity: .6; }
+.vd-option-name { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 700; }
+.vd-option-price { font-family: var(--font-head); font-size: 28px; font-weight: 700; color: var(--cn-green); }
+.vd-composer { position: sticky; bottom: 0; z-index: 3; display: flex; gap: 8px; max-width: 1080px; margin-top: 16px; padding: 12px 0; background: var(--bg); }
+.vd-composer .input { flex: 1; min-width: 0; }
+
+/* Capa agéntica */
+.vd-compose .vd-col { border: 1px solid var(--line); border-top: 3px solid var(--cn-green); border-radius: 10px; padding: 12px 14px; }
+.vd-compose .vd-col.is-ok { border-top-color: var(--ok); }
+.vd-compose .vd-col.is-warn { border-top-color: var(--amber); }
+.vd-col h3 { font-size: var(--fs-base); margin: 0 0 8px; }
+.vd-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.vd-col li { display: flex; flex-direction: column; font-size: var(--fs-sm); color: var(--slate); }
+.vd-col code { color: var(--ink); font-size: var(--fs-sm); }
+
+@media (max-width: 900px) {
+  .vd-cards, .vd-options { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .vd-msg, .vd-msg.is-user { grid-template-columns: minmax(0, 1fr); }
+  .vd-avatar { display: none; }
+  .vd-bubble { padding: 12px; }
+  .topbar .model-switch, .topbar .model-name { display: none; }
+}
+@media print { .vd-console, .vd-composer { display: none; } }

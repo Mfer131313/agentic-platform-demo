@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Agentic Platform por industria</title>
-  <meta name="description" content="Once consolas de Agentic Platform por industria con casos resueltos por agentes, desde maquinaria industrial y banca hasta una red global de plantas con datos de PLC. Datos sintéticos preparados por MFM.">
+  <meta name="description" content="Doce consolas de Agentic Platform por industria con casos resueltos por agentes, desde maquinaria industrial y banca hasta una red global de plantas con datos de PLC y una capa agéntica sobre AS400. Datos sintéticos preparados por MFM.">
   <meta name="theme-color" content="#344E45">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='6' fill='%23344E45'/%3E%3Cpath d='M8.5 8.5 17.5 13 8.5 17.5' fill='none' stroke='%23EEF3F1' stroke-width='1.6'/%3E%3Ccircle cx='8.5' cy='8.5' r='2.6' fill='%23EEF3F1'/%3E%3Ccircle cx='17.5' cy='13' r='2.6' fill='%23EEF3F1'/%3E%3Ccircle cx='8.5' cy='17.5' r='2.6' fill='%23EEF3F1'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -67,6 +67,7 @@
   <script src="assets/js/industries/norel/meta.js"></script>
   <script src="assets/js/industries/fruta/meta.js"></script>
   <script src="assets/js/industries/hornalba/meta.js"></script>
+  <script src="assets/js/industries/valdelinde/meta.js"></script>
   <script src="assets/js/industries/maquinaria/en/meta.js"></script>
   <script src="assets/js/industries/banca/en/meta.js"></script>
   <script src="assets/js/industries/retail/en/meta.js"></script>
@@ -78,6 +79,7 @@
   <script src="assets/js/industries/norel/en/meta.js"></script>
   <script src="assets/js/industries/fruta/en/meta.js"></script>
   <script src="assets/js/industries/hornalba/en/meta.js"></script>
+  <script src="assets/js/industries/valdelinde/en/meta.js"></script>
 </head>
 <body>
   <header class="top">
@@ -90,8 +92,8 @@
   <main class="wrap">
     <section class="hero">
       <div class="kicker" data-t="kicker">Demostración por industria</div>
-      <h1 data-t="h1">La misma plataforma de agentes, en once sectores</h1>
-      <p class="lead" data-t="lead">Diez consolas repiten las ocho escenas de la demo de Congelados de Navarra con los sistemas, la normativa y los casos de su sector. La de gestión global de plantas tiene pantallas propias: máquinas y PLC, mantenimiento y continuidad. Los escenarios y los datos son de demostración, y todo se ejecuta en el navegador sin tocar sistemas reales.</p>
+      <h1 data-t="h1">La misma plataforma de agentes, en doce consolas</h1>
+      <p class="lead" data-t="lead">Once consolas repiten las ocho escenas de la demo de Congelados de Navarra con los sistemas, la normativa y los casos de su sector; la de supermercados sobre AS400 añade un orquestador de agentes y su capa agéntica. La de gestión global de plantas tiene pantallas propias: máquinas y PLC, mantenimiento y continuidad. Los escenarios y los datos son de demostración, y todo se ejecuta en el navegador sin tocar sistemas reales.</p>
       <ul class="scenes" id="scenes" aria-label="Escenas de cada consola">
         <li>Resumen del turno</li><li>De palabras a workflow</li><li>Alarma con aprobación humana</li><li>Reclamación de cliente</li><li>Simulacro de trazabilidad</li><li>Cuestionario de cliente</li><li>Procedimientos con citas</li><li>Cómo encaja Agentic Platform</li>
       </ul>
@@ -163,6 +165,12 @@
           ['Simulacro', 'Retirada del lote de mango MG-2611-KE-031 por residuo de plaguicida: 11 clientes y 640 pedidos online'],
           ['Cuestionario', 'Auditoría de proveedor de una cadena alemana (GLOBALG.A.P., GRASP, IFS Food)']
         ],
+        valdelinde: [
+          ['AS400', 'Orquestador de agentes sobre el IBM i: reparto ante una rotura, pedido de hostelería y oferta de fin de semana, con aprobación'],
+          ['Consola', 'Traza técnica simulada de cada llamada al AS400: servicio web, programa RPG, tablas y colas de datos'],
+          ['Alarma', 'Mural de lácteos de una tienda por encima de 5 °C: bloqueo de venta tras la aprobación de Calidad'],
+          ['Reclamación', 'Fragmento de vidrio en un tarro de marca propia: traza del lote, informe 8D y respuesta al consumidor']
+        ],
         hornalba: [
           ['Alarma', 'Vibración en el congelador espiral de la línea 3 de Valdecierzo: diagnóstico y aprobación'],
           ['Reclamación', 'Croissants pegados con hielo: los datos del PLC del día de fabricación explican la causa'],
@@ -231,6 +239,12 @@
           ['Drill', 'Withdrawal of mango lot MG-2611-KE-031 for a pesticide residue: 11 customers and 640 online orders'],
           ['Questionnaire', 'Supplier audit from a German retail chain (GLOBALG.A.P., GRASP, IFS Food)']
         ],
+        valdelinde: [
+          ['AS400', 'Agent orchestrator on IBM i: allocation after a shortage, hospitality order and weekend offer, with approval'],
+          ['Console', 'Simulated technical trace of every AS400 call: web service, RPG program, tables and data queues'],
+          ['Alarm', 'A store dairy multideck above 5 °C: sales block after Quality approval'],
+          ['Complaint', 'Glass fragment in an own-brand jar: lot trace, 8D report and reply to the consumer']
+        ],
         hornalba: [
           ['Alarm', 'Vibration on the Valdecierzo line 3 spiral freezer: diagnosis and approval'],
           ['Complaint', 'Croissants stuck together with ice: PLC data from the production day explains why'],
@@ -241,8 +255,8 @@
       var T = {
         es: { scenes: ['Resumen del turno', 'De palabras a workflow', 'Alarma con aprobación humana', 'Reclamación de cliente', 'Simulacro de trazabilidad', 'Cuestionario de cliente', 'Procedimientos con citas', 'Cómo encaja Agentic Platform'], conn: 'Conectores', open: 'Abrir la consola de ' },
         en: { scenes: ['Shift summary', 'From words to workflow', 'Alarm with human approval', 'Customer complaint', 'Traceability drill', 'Customer questionnaire', 'Procedures with citations', 'How Agentic Platform fits'], conn: 'Connectors', open: 'Open the console for ',
-          sub: 'MFM agent platform', kicker: 'Demo by industry', h1: 'One agent platform, eleven sectors',
-          lead: 'Ten consoles repeat the eight scenes of the Congelados de Navarra demo with the systems, regulations and cases of their sector. The global plant management one has its own screens: machines and PLCs, maintenance and continuity. Scenarios and data are for demonstration, and everything runs in the browser without touching real systems.',
+          sub: 'MFM agent platform', kicker: 'Demo by industry', h1: 'One agent platform, twelve consoles',
+          lead: 'Eleven consoles repeat the eight scenes of the Congelados de Navarra demo with the systems, regulations and cases of their sector; the AS400 grocery one adds an agent orchestrator and its agentic layer. The global plant management one has its own screens: machines and PLCs, maintenance and continuity. Scenarios and data are for demonstration, and everything runs in the browser without touching real systems.',
           ref: 'Reference demo: Congelados de Navarra, frozen food.', refa: 'Open the original demo ↗',
           foot: 'Synthetic demo data prepared by MFM. Actions (holds, notices, publications) are simulated and stay in this browser only.' }
       };
@@ -260,7 +274,7 @@
         b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === LANG));
         b.addEventListener('click', function () { try { localStorage.setItem('agentic-ind-lang', b.getAttribute('data-lang')); } catch (e) { /* */ } location.search = '?lang=' + b.getAttribute('data-lang'); });
       });
-      var ORDER = ['maquinaria', 'banca', 'retail', 'cerveceria', 'abogados', 'congelados', 'autopista', 'alarmas', 'norel', 'fruta', 'hornalba'];
+      var ORDER = ['maquinaria', 'banca', 'retail', 'cerveceria', 'abogados', 'congelados', 'autopista', 'alarmas', 'norel', 'fruta', 'hornalba', 'valdelinde'];
       var P = window.AGENTIC_INDUSTRIES || {};
       var PE = window.AGENTIC_INDUSTRIES_EN || {};
       var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -271,7 +285,7 @@
           + '<div class="ind-head"><span class="ind-av">' + esc(m.short) + '</span><div><div class="ind-name">' + esc(m.industry) + '</div><div class="ind-co">' + esc(m.company) + ' · ' + esc(m.site) + '</div></div></div>'
           + '<div class="ind-body"><ul class="cases">' + CASES[k].map(function (c) { return '<li><b>' + esc(c[0]) + '</b><span>' + esc(c[1]) + '</span></li>'; }).join('') + '</ul>'
           + '<div class="systems">' + T[LANG].conn + ': ' + esc(m.connectors.join(', ')) + '</div>'
-          + '<a class="go" href="' + (m.href ? m.href + '?lang=' : 'consola.html?ind=' + k + '&lang=') + LANG + '">' + T[LANG].open + esc(EN ? m.industry : m.industry.toLowerCase()) + ' →</a></div></article>';
+          + '<a class="go" href="' + (m.href ? m.href + '?lang=' : 'consola.html?ind=' + k + '&lang=') + LANG + '">' + T[LANG].open + esc(EN ? m.industry : m.industry.toLowerCase().replace('as400', 'AS400')) + ' →</a></div></article>';
       }).join('');
     })();
   </script>

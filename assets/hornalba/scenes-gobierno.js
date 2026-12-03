@@ -55,7 +55,7 @@
     { name: 'Capa agéntica', where: 'Central', items: ['Orquestador', 'Agentes especialistas', 'Política de autonomía', 'Auditoría y coste por petición'], hi: true },
     { name: 'Plataforma de datos', where: 'Nube o centro de datos de Hornalba', items: ['Registro de activos y PLC', 'Histórico de series', 'Eventos y órdenes', 'Programas y documentos'], hi: false },
     { name: 'Conectores de negocio', where: 'Central y planta', items: ['ERP y mantenimiento', 'MES y planificación', 'SCADA', 'Almacén de repuestos'], hi: false },
-    { name: 'Equipo edge en cada planta', where: 'Zona intermedia (DMZ industrial)', items: ['Lectura OPC UA y protocolos nativos', 'Almacenamiento local', 'Lista cerrada de escrituras', 'Solo conexiones salientes'], hi: false },
+    { name: 'Pasarela vNode en cada planta', where: 'Zona intermedia (DMZ industrial)', items: ['Drivers nativos: S7, EtherNet/IP, Modbus y OPC UA', 'Publica en el broker MQTT con TLS', 'Store & forward si cae la red', 'Consignas por OPC UA con aprobación'], hi: false },
     { name: 'Máquinas y control', where: 'Red industrial de planta', items: ['PLC y variadores', 'PLC de seguridad (aislado)', 'Sensores añadidos', 'HMI'], hi: false }
   ];
   const ROADMAP = [

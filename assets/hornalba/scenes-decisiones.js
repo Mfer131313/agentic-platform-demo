@@ -79,7 +79,7 @@
           { label: 'Cadena de seguridad', value: 'No se toca' }
         ],
         effects: [
-          `El edge de Valdecierzo escribe la consigna ${speed} % y verifica la lectura de vuelta`,
+          `La pasarela vNode de Valdecierzo recibe por OPC UA la consigna ${speed} % y verifica la lectura de vuelta`,
           'Se crea la orden de trabajo en SAP PM con la evidencia adjunta',
           'Se reservan 1 rodamiento y 2 sellos en La Ribera y se pide el transporte',
           'Planificación mueve 2 órdenes de producción a la línea 1',
@@ -114,7 +114,7 @@
       if (diagnosed) App.reasoningStream(ctx.$('#diag'), DIAG, { signal: ctx.signal, title: 'Registro del diagnóstico', instant: true, maxHeight: 300 });
       if (status === 'approved') {
         App.reasoningStream(ctx.$('#exec'), [
-          { agent: 'Orquestador', system: 'Edge', action: `Escribir consigna ${speed} % y leer de vuelta`, result: `Confirmado ${speed} % en PLC-VCZ-L3-ESP-01`, ms: 900, tone: 'ok' },
+          { agent: 'Orquestador', system: 'vNode', action: `Escribir consigna ${speed} % y leer de vuelta`, result: `Confirmado ${speed} % en PLC-VCZ-L3-ESP-01`, ms: 900, tone: 'ok' },
           { agent: 'Planificación', system: 'SAP PM', action: 'Crear orden de trabajo', result: `${L.wo} · viernes 22:00 · 2 técnicos`, ms: 800, tone: 'ok' },
           { agent: 'Repuestos', system: 'Almacén de repuestos', action: 'Reservar en La Ribera y pedir transporte', result: 'Reserva confirmada · llegada 27/11 14:00', ms: 800, tone: 'ok' },
           { agent: 'Planificación', system: 'Plan de producción', action: 'Mover 2 órdenes a la línea 1', result: 'Sin retrasos en expediciones', ms: 700, tone: 'ok' },
@@ -230,7 +230,7 @@
     { id: 'vib', label: 'Vibración en espirales', match: /vibra|rodamiento|bearing|motor|espiral|spiral/i, name: 'Vigilancia de vibración en congeladores espiral',
       text: 'Si la vibración de cualquier motor de espiral supera 4,5 mm/s durante 10 minutos, compara con las máquinas gemelas, busca el repuesto y propón una ventana. Antes de cambiar nada en el PLC, pide aprobación.',
       scope: '5 congeladores espiral en 4 países',
-      nodes: [['t', 'trigger', 'Vibración > 4,5 mm/s', '10 min seguidos', ['Edge']], ['d', 'agent', 'Diagnóstico', 'Gemelas e histórico', ['Histórico de series']], ['r', 'agent', 'Repuesto y ventana', 'Toda la red', ['Almacén de repuestos', 'Plan de producción']], ['a', 'approval', 'Aprobación', 'Jefatura de planta', ['Teams']], ['o', 'output', 'Orden y consigna', 'Dentro de límites', ['SAP PM', 'Edge']]] },
+      nodes: [['t', 'trigger', 'Vibración > 4,5 mm/s', '10 min seguidos', ['vNode']], ['d', 'agent', 'Diagnóstico', 'Gemelas e histórico', ['Histórico de series']], ['r', 'agent', 'Repuesto y ventana', 'Toda la red', ['Almacén de repuestos', 'Plan de producción']], ['a', 'approval', 'Aprobación', 'Jefatura de planta', ['Teams']], ['o', 'output', 'Orden y consigna', 'Dentro de límites', ['SAP PM', 'vNode']]] },
     { id: 'prog', label: 'Cambios de programa', match: /programa|program\b|cambio|change|firmware|autoriz|authori[sz]|acceso|access/i, name: 'Cambios de programa sin autorización',
       text: 'Cuando cambie el programa de cualquier PLC, comprueba que existe una orden de cambio aprobada. Si no existe, avisa a ciberseguridad y a la planta, guarda las dos versiones y abre un incidente.',
       scope: 'Todos los autómatas registrados',

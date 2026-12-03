@@ -274,7 +274,7 @@
       const P = m.plc;
       const tabPlc = html`<div class="grid cols-2">
         ${card({ title: 'Identificación', icon: 'barcode', body: kv([['Nombre', html`<span class="code">${P.tag}</span>`], ['Fabricante', m.vendor], ['Modelo', P.model], ['Referencia', html`<span class="code">${P.order}</span>`], ['Número de serie', html`<span class="code">${P.serial}</span>`], ['Firmware', html`<span class="code">${P.fw}</span> ${P.outdated ? chip('warn', `Disponible ${P.latest}`) : chip('ok', 'Al día')}`], ['Instalado', P.installed.split('-').reverse().join('/')], ['Entradas y salidas', P.io]]) })}
-        ${card({ title: 'Red y funcionamiento', icon: 'route', body: kv([['Dirección IP', html`<span class="code">${P.ip}</span>`], ['Red industrial', P.vlan], ['MAC', html`<span class="code">${P.mac}</span>`], ['Protocolos', P.proto], ['Herramienta de ingeniería', P.tool], ['Tiempo de ciclo', `${P.cycle} ms`], ['Carga de CPU', `${P.cpu} %`], ['Equipo edge', html`<span class="code">EDGE-${p.cc}-${p.code}-01</span> · solo lectura salvo consignas autorizadas`]]) })}
+        ${card({ title: 'Red y funcionamiento', icon: 'route', body: kv([['Dirección IP', html`<span class="code">${P.ip}</span>`], ['Red industrial', P.vlan], ['MAC', html`<span class="code">${P.mac}</span>`], ['Protocolos', P.proto], ['Herramienta de ingeniería', P.tool], ['Tiempo de ciclo', `${P.cycle} ms`], ['Carga de CPU', `${P.cpu} %`], ['Pasarela vNode', html`<span class="code">${HB.OT.gateway(p)}</span> · ${HB.OT.DRIVER[m.vendor].driver}`], ['Tema MQTT', html`<span class="code" data-no-translate>${HB.OT.topic(m, tags[0]).replace(/senales\/.*/, 'senales/#')}</span>`], ['Nodo OPC UA', html`<span class="code" data-no-translate>${HB.OT.endpoint(p)}</span>`], ['Acceso de los agentes', 'Lectura por MQTT; consignas autorizadas por OPC UA con aprobación']]) })}
       </div>`;
 
       const tabTags = card({ title: 'Variables en vivo', sub: 'Valores simulados que se actualizan solos', icon: 'activity', flush: true, actions: chip('running', 'Leyendo'),
@@ -360,7 +360,7 @@
   /* ---------------------------------------------------------------- 4 · Datos de cada PLC */
   const MODEL = [
     { cat: 'Identidad', what: 'Planta, línea, máquina, fabricante, modelo, referencia, número de serie, firmware', src: 'Descubrimiento + SAP PM', freq: 'Al alta y ante cambios', keep: 'Vida del activo', store: 'Registro de activos' },
-    { cat: 'Red y accesos', what: 'IP, VLAN, MAC, protocolos, puertos, usuarios y accesos de ingeniería', src: 'Edge', freq: 'Diaria', keep: '5 años', store: 'Registro de activos' },
+    { cat: 'Red y accesos', what: 'IP, VLAN, MAC, protocolos, puertos, usuarios y accesos de ingeniería', src: 'vNode', freq: 'Diaria', keep: '5 años', store: 'Registro de activos' },
     { cat: 'Programa', what: 'Copia completa, versión, huella, diferencias y orden que autoriza el cambio', src: 'Herramienta del fabricante', freq: 'Diaria y ante cambios', keep: 'Todas las versiones', store: 'Repositorio de programas' },
     { cat: 'Configuración', what: 'Parámetros, recetas, consignas, límites y módulos de E/S', src: 'PLC', freq: 'Ante cambios', keep: 'Historial completo', store: 'Registro de activos' },
     { cat: 'Señales', what: 'Vibración, intensidad, temperatura, presión, velocidad, estados, contadores', src: 'PLC y sensores', freq: '1 a 5 s', keep: '90 días a resolución completa, 5 años agregado', store: 'Histórico de series' },
@@ -406,7 +406,10 @@
   "source": {
     "plc": "PLC-VCZ-L3-ESP-01",
     "address": "DB120.DBD0",
-    "edge": "EDGE-ES-VCZ-01"
+    "gateway": "VN-ES-VCZ-01",
+    "driver": "Siemens S7",
+    "mqtt": "hornalba/es/valdecierzo/linea-3/VCZ-L3-ESP-01/senales/drive/motor/vibration_rms",
+    "opcua": "ns=3;s=VCZ-L3-ESP-01.drive.motor.vibration_rms"
   }
 }`;
 
@@ -423,8 +426,8 @@
         title: T('Recorrido del dato'), layout: 'auto', nodeWidth: 164,
         nodes: graphNodes([
           { id: 'plc', kind: 'trigger', kindLabel: 'Planta', label: 'PLC y variadores', sub: 'Siemens, Rockwell, Schneider…', status: 'done' },
-          { id: 'edge', kind: 'action', kindLabel: 'Planta', label: 'Equipo edge', sub: 'Lee y guarda si cae la red', systems: ['OPC UA'], icon: 'server', status: 'done' },
-          { id: 'uns', kind: 'action', kindLabel: 'Transporte', label: 'Espacio de nombres único', sub: 'Mismo nombre en toda la red', systems: ['MQTT'], icon: 'route', status: 'done' },
+          { id: 'edge', kind: 'action', kindLabel: 'Planta', label: 'Pasarela vNode', sub: 'Lee y guarda si cae la red', systems: ['vNode'], icon: 'server', status: 'done' },
+          { id: 'uns', kind: 'action', kindLabel: 'Transporte', label: 'Broker MQTT', sub: 'Mismo nombre en toda la red', systems: ['MQTT'], icon: 'route', status: 'done' },
           { id: 'reg', kind: 'output', kindLabel: 'Guardado', label: 'Activos y programas', icon: 'database', status: 'done' },
           { id: 'ts', kind: 'output', kindLabel: 'Guardado', label: 'Series y eventos', icon: 'bar-chart', status: 'done' },
           { id: 'ag', kind: 'agent', kindLabel: 'Decisión', label: 'Capa de agentes', sub: 'Vigila, diagnostica, planifica', status: 'done' }
@@ -453,8 +456,8 @@
         el.disabled = true;
         ctx.audit('Descubrimiento de PLC iniciado', 'Redfield · área de hornos · modo lectura (simulado)');
         const stream = App.reasoningStream(ctx.$('#disc'), [
-          { agent: 'Ciberseguridad OT', system: 'Edge', action: 'Comprobar ventana autorizada y modo lectura', result: 'Permitido: solo consultas de identificación y lectura', ms: 900 },
-          { agent: 'Orquestador', system: 'Edge', action: 'Recorrer la red OT-110', result: '46 autómatas y 19 variadores responden', ms: 1600 },
+          { agent: 'Ciberseguridad OT', system: 'vNode', action: 'Comprobar ventana autorizada y modo lectura', result: 'Permitido: solo consultas de identificación y lectura', ms: 900 },
+          { agent: 'Orquestador', system: 'vNode', action: 'Recorrer la red OT-110', result: '46 autómatas y 19 variadores responden', ms: 1600 },
           { agent: 'Conocimiento', system: 'Registro de activos', action: 'Identificar modelo, firmware y número de serie', result: 'ControlLogix, CompactLogix y 6 SLC 500 antiguos', ms: 1200, tone: 'warn' },
           { agent: 'Conocimiento', system: 'Repositorio de programas', action: 'Buscar copias de programa existentes', result: '29 sin copia localizada', ms: 1100, tone: 'warn' },
           { agent: 'Conocimiento', system: 'Registro de activos', action: 'Proponer nombre común para las variables', result: '4.180 propuestas · 81 % con confianza alta', ms: 1500, tone: 'ok' }

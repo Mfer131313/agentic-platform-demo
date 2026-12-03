@@ -11,7 +11,7 @@
       scope: '5 congeladores espiral en 4 países', match: /vibra|repuesto|spare|compras?|purchas|pedidos|orders|espiral|spiral/gi,
       text: 'Cuando un congelador espiral supere 7,1 mm/s de vibración o la intensidad del motor suba más de un 20 % durante 15 minutos, investiga la causa comparando con las máquinas gemelas de toda la red y con el histórico de averías en SAP PM. Si el repuesto no está en la planta, búscalo en el resto de plantas y, si tampoco está, prepara la solicitud de compra en SAP MM. Calcula con el MES qué pedidos se verían afectados, propón moverlos a otra línea y replanifica las cargas en el sistema de transporte. Calidad debe retener en el almacén el producto que haya pasado por el túnel fuera de temperatura y pedir muestreo al laboratorio. Pide aprobación a la jefatura de planta antes de reducir la velocidad, y a Compras si la compra supera 5.000 €. Después crea la orden de trabajo, avisa al turno por Teams y comprueba a los 30 minutos que la vibración baja; si no baja, escala a la dirección global.',
       steps: [
-        ['t', 0, 'trigger', 'Vibración o intensidad altas', '15 min seguidos', ['Edge', 'Histórico de series'], 'VCZ-L3-ESP-01: 7,6 mm/s e intensidad +23 %', 'crit'],
+        ['t', 0, 'trigger', 'Vibración o intensidad altas', '15 min seguidos', ['vNode', 'Histórico de series'], 'VCZ-L3-ESP-01: 7,6 mm/s e intensidad +23 %', 'crit'],
         ['d', 1, 'agent', 'Diagnóstico entre gemelas', 'Causa probable', ['Histórico de series', 'SAP PM'], 'Misma curva que la avería de Nowa Wola en marzo', 'warn'],
         ['r', 2, 'agent', 'Buscar repuesto', 'En toda la red', ['Almacén de repuestos'], 'Sin stock local · 2 unidades en La Ribera', 'warn'],
         ['p', 2, 'agent', 'Impacto en producción', 'Pedidos afectados', ['MES', 'Plan de producción'], '2 órdenes de producción afectadas', 'ok'],
@@ -22,7 +22,7 @@
         ['c', 4, 'action', 'Solicitud de compra', 'Solo si no hay stock', ['SAP MM'], 'No se ejecuta: hay stock en la red', 'skip'],
         ['a', 4, 'approval', 'Jefatura de planta', 'Reducir velocidad', ['Teams'], '', 'warn'],
         ['b', 5, 'approval', 'Compras', 'Si supera 5.000 €', ['Teams'], 'No se pide: no hay compra', 'skip'],
-        ['v', 5, 'action', 'Reducir velocidad', 'Dentro de límites', ['Edge'], 'Consigna al 92 % preparada', 'ok'],
+        ['v', 5, 'action', 'Reducir velocidad', 'Dentro de límites', ['vNode'], 'Consigna al 92 % preparada', 'ok'],
         ['o', 6, 'output', 'Orden y aviso al turno', 'Con la evidencia', ['SAP PM', 'Teams'], 'Orden y mensaje listos', 'ok'],
         ['w', 7, 'decision', '¿Baja en 30 min?', 'Verificación', ['Histórico de series'], 'Previsto: 5,9 mm/s', 'ok'],
         ['x', 8, 'output', 'Escalar a dirección', 'Dirección global', ['Outlook'], 'No haría falta', 'skip'],
@@ -37,7 +37,7 @@
       scope: 'Todas las espirales de la red', match: /temperatura|temperature|[-−]18|lotes?|batch|calidad|quality|clientes?|customer|desescarche|defrost/gi,
       text: 'Si la temperatura de salida del producto de cualquier espiral supera −18 °C durante más de 5 minutos, o hay un desescarche fuera de ciclo en plena producción, identifica en el MES los lotes fabricados en esa ventana y localiza cada caja en el almacén y en las expediciones. Bloquea de inmediato lo que siga en nuestros almacenes, pide muestreo al laboratorio y revisa si el programa del PLC ha cambiado. Para lo ya entregado, saca del CRM los clientes afectados y prepara el aviso en su idioma, pero no lo envíes sin la aprobación de Calidad. Si hay riesgo para el consumidor, convoca al comité de crisis y prepara el expediente para la autoridad. Abre la orden de mantenimiento, genera el borrador del informe 8D con la evidencia de los PLC y envía a Calidad un resumen cada hora hasta el cierre.',
       steps: [
-        ['t', 0, 'trigger', 'Producto sobre −18 °C', 'O desescarche en producción', ['Edge', 'SCADA'], 'BNL-L2-ESP-01: salida a −11 °C el 18/11', 'crit'],
+        ['t', 0, 'trigger', 'Producto sobre −18 °C', 'O desescarche en producción', ['vNode', 'SCADA'], 'BNL-L2-ESP-01: salida a −11 °C el 18/11', 'crit'],
         ['m', 1, 'agent', 'Lotes de la ventana', 'Qué se fabricó', ['MES'], '2 lotes y 414 cajas', 'warn'],
         ['w', 2, 'agent', 'Localizar cajas', 'Almacén y expediciones', ['WMS', 'TMS'], '308 en almacén · 106 entregadas', 'warn'],
         ['p', 2, 'agent', 'Revisar el PLC', 'Cambios de programa', ['Repositorio de programas'], 'Sin cambios', 'ok'],
@@ -60,7 +60,7 @@
       scope: 'Todos los autómatas registrados', match: /ciber|cyber|huella|fingerprint|SIEM|VPN|NIS2|accesos?|access|sin una orden|without an approved/gi,
       text: 'Vigila la huella de todos los programas de PLC y los accesos de ingeniería. Si un programa cambia sin una orden aprobada en SAP PM, cruza en el SIEM y en el directorio de usuarios quién se ha conectado, desde dónde y a qué hora, incluidas las conexiones remotas de fabricantes por VPN. Compara bloque a bloque con la última copia válida, marca si se han tocado bloques de seguridad y revisa en el MES qué producto se ha fabricado desde el cambio. Propón aislar la red industrial de la planta, pero no lo hagas sin la decisión del responsable de ciberseguridad. Si se confirma el incidente, prepara la notificación NIS2 para las primeras 24 horas, restaura la copia válida junto con Ingeniería, pide a Calidad que retenga la producción afectada y registra toda la evidencia.',
       steps: [
-        ['t', 0, 'trigger', 'Huella o acceso anómalo', 'Revisión continua', ['Repositorio de programas', 'Edge'], '1 cambio detectado en Pinewood', 'warn'],
+        ['t', 0, 'trigger', 'Huella o acceso anómalo', 'Revisión continua', ['Repositorio de programas', 'vNode'], '1 cambio detectado en Pinewood', 'warn'],
         ['d', 1, 'decision', '¿Orden aprobada?', 'Cambio autorizado', ['SAP PM'], 'En la prueba se simula que no existe', 'crit'],
         ['y', 2, 'output', 'Archivar', 'Cambio autorizado', ['Gestor documental'], 'No aplica en esta prueba', 'skip'],
         ['u', 2, 'agent', 'Quién y desde dónde', 'Incluye fabricantes', ['SIEM', 'Directorio de usuarios', 'VPN'], 'Acceso remoto de fabricante a las 01:52', 'warn'],
@@ -92,9 +92,9 @@
         ['e', 3, 'agent', 'Ahorro y CO₂', 'Estimación', ['Mercado eléctrico'], 'Ahorro estimado: 4.200 € y 6 t de CO₂', 'ok'],
         ['b', 4, 'approval', 'Recursos Humanos', 'Turnos', ['Teams'], '', 'warn'],
         ['a', 4, 'approval', 'Jefatura de planta', 'Consignas de frío', ['Teams'], '', 'warn'],
-        ['x', 5, 'action', 'Aplicar el plan', 'Dentro de límites', ['Edge', 'MES', 'Sistema de personal'], 'Plan preparado para aplicar', 'ok'],
+        ['x', 5, 'action', 'Aplicar el plan', 'Dentro de límites', ['vNode', 'MES', 'Sistema de personal'], 'Plan preparado para aplicar', 'ok'],
         ['d', 6, 'decision', '¿Cámara cerca del límite?', 'Cada minuto', ['SCADA'], 'Ninguna en la simulación', 'ok'],
-        ['v', 7, 'action', 'Deshacer el cambio', 'Vuelta a consignas', ['Edge'], 'No haría falta', 'skip'],
+        ['v', 7, 'action', 'Deshacer el cambio', 'Vuelta a consignas', ['vNode'], 'No haría falta', 'skip'],
         ['z', 7, 'output', 'Informe de sostenibilidad', 'Ahorro y emisiones', ['Gestor documental', 'Power BI'], 'Dato registrado', 'ok']
       ],
       edges: [['t', 'f'], ['f', 'p'], ['f', 'l'], ['f', 'h'], ['p', 'e'], ['l', 'u'], ['l', 'r'], ['h', 'r'], ['u', 'b'], ['r', 'a'], ['e', 'a'], ['a', 'x'], ['b', 'x'], ['x', 'd'], ['d', 'v', 'Sí'], ['d', 'z', 'No']],
@@ -107,7 +107,7 @@
       text: 'Cuando se incorpore una planta nueva, descubre en modo lectura todos los PLC, variadores y redes, y crea cada activo en SAP PM con su jerarquía de planta, línea y máquina. Haz copia de todos los programas, compara el firmware con los avisos de seguridad y marca lo que esté fuera de soporte. Propón el nombre común de cada variable usando las plantas ya conectadas como referencia y envía a Ingeniería solo las dudosas. Importa manuales y esquemas al gestor documental, copia los planes de mantenimiento de las máquinas gemelas y comprueba qué repuestos críticos faltan para pedirlos en SAP MM. Aprende con cuatro semanas de datos antes de enviar ningún aviso y presenta cada viernes a la dirección el avance, los riesgos y la inversión necesaria.',
       steps: [
         ['t', 0, 'trigger', 'Planta incorporada', 'Alta en el registro', ['Registro de activos'], 'Redfield en proceso de alta', 'ok'],
-        ['d', 1, 'agent', 'Descubrir PLC y redes', 'Solo lectura', ['Edge'], '117 autómatas esperados · 71 vistos', 'warn'],
+        ['d', 1, 'agent', 'Descubrir PLC y redes', 'Solo lectura', ['vNode'], '117 autómatas esperados · 71 vistos', 'warn'],
         ['a', 2, 'action', 'Crear activos', 'Planta, línea, máquina', ['SAP PM', 'Registro de activos'], 'Jerarquía propuesta para 109 máquinas', 'ok'],
         ['b', 2, 'action', 'Copiar programas', 'Todos los PLC', ['Repositorio de programas'], '29 sin copia localizada', 'crit'],
         ['n', 2, 'agent', 'Nombrar variables', 'Según otras plantas', ['Registro de activos'], '81 % con confianza alta', 'ok'],

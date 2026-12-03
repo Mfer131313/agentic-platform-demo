@@ -330,7 +330,7 @@ Calidad, planta de Binh Lac`;
           { agent: 'Orquestador', system: 'WMS', action: 'Bloquear las cajas', result: '308 cajas bloqueadas', ms: 700, tone: 'ok' },
           { agent: 'Conocimiento', system: 'Outlook', action: 'Enviar la respuesta', result: 'Enviada a Lotus Bay Hospitality (simulado)', ms: 600, tone: 'ok' },
           { agent: 'Planificación', system: 'SAP PM', action: 'Crear la orden de la válvula', result: `${L.wo} · 05/12`, ms: 700, tone: 'ok' },
-          { agent: 'Vigilancia de señales', system: 'Edge', action: 'Activar el aviso de temperatura de salida', result: 'Activo en la línea 2; no cambia el programa del PLC', ms: 700, tone: 'ok' },
+          { agent: 'Vigilancia de señales', system: 'vNode', action: 'Activar el aviso de temperatura de salida', result: 'Activo en la línea 2; no cambia el programa del PLC', ms: 700, tone: 'ok' },
           { agent: 'Orquestador', system: 'Outlook', action: 'Avisar al segundo distribuidor', result: 'Aviso enviado (simulado)', ms: 500, tone: 'ok' }
         ], { title: 'Acciones aplicadas (simuladas)', signal: ctx.signal, instant: !ctx.vars.animate });
         ctx.vars.animate = false;
@@ -407,11 +407,11 @@ Calidad, planta de Binh Lac`;
       ['Pastelería', 60, 8, 900, [['nowawola', 30, 21, 700]]]] }
   };
   const CAUSES = {
-    power: { label: 'Corte eléctrico', autonomy: 36, steps: [['Orquestador', 'Edge', 'Detectar que el edge pasa a batería', 'Sin alimentación en toda la planta', 'crit'], ['Vigilancia de señales', 'Histórico de series', 'Estimar la autonomía de las cámaras', '36 horas antes de superar −18 °C', 'warn']],
+    power: { label: 'Corte eléctrico', autonomy: 36, steps: [['Orquestador', 'vNode', 'Detectar que el edge pasa a batería', 'Sin alimentación en toda la planta', 'crit'], ['Vigilancia de señales', 'Histórico de series', 'Estimar la autonomía de las cámaras', '36 horas antes de superar −18 °C', 'warn']],
       restart: [['1', 'Energía y servicios', 'Subestación, aire comprimido y caldera'], ['2', 'Frío', 'Central frigorífica y cámaras antes que las líneas'], ['3', 'Autómatas', 'Comprobar que cada PLC arranca con su programa y consignas'], ['4', 'Líneas', 'Arranque escalonado y primer producto retenido hasta verificar']] },
     cold: { label: 'Fallo de la central de frío', autonomy: 24, steps: [['Vigilancia de señales', 'Histórico de series', 'Detectar pérdida de presión en la central frigorífica', 'Compresores parados', 'crit'], ['Vigilancia de señales', 'Histórico de series', 'Estimar la autonomía de las cámaras', '24 horas antes de superar −18 °C', 'warn']],
       restart: [['1', 'Contener', 'Cerrar cámaras y mover producto por prioridad'], ['2', 'Reparar la central', 'Fabricante del equipo y comprobación de fugas'], ['3', 'Bajar temperatura', 'Espirales y cámaras en consigna antes de producir'], ['4', 'Líneas', 'Arranque escalonado con registro de temperatura']] },
-    cyber: { label: 'Ciberataque a los PLC', autonomy: null, steps: [['Ciberseguridad OT', 'Repositorio de programas', 'Detectar programas cambiados sin orden', 'Huellas distintas en varios autómatas', 'crit'], ['Ciberseguridad OT', 'Edge', 'Proponer aislar la red industrial', 'Requiere decisión de una persona; el agente no corta la red', 'warn']],
+    cyber: { label: 'Ciberataque a los PLC', autonomy: null, steps: [['Ciberseguridad OT', 'Repositorio de programas', 'Detectar programas cambiados sin orden', 'Huellas distintas en varios autómatas', 'crit'], ['Ciberseguridad OT', 'vNode', 'Proponer aislar la red industrial', 'Requiere decisión de una persona; el agente no corta la red', 'warn']],
       restart: [['1', 'Aislar', 'Separar la red industrial y conservar evidencias'], ['2', 'Verificar copias', 'Comparar huellas y elegir la última versión autorizada'], ['3', 'Restaurar', 'Ingeniería carga los programas con la herramienta del fabricante'], ['4', 'Validar', 'Pruebas de seguridad antes de volver a producir']] }
   };
   const DAYS = [{ value: 1, label: '24 h' }, { value: 3, label: '72 h' }, { value: 7, label: '7 días' }, { value: 21, label: '21 días' }];
@@ -446,7 +446,7 @@ Calidad, planta de Binh Lac`;
   function drillSteps(run, R) {
     const p = HB.plant(run.plant);
     const c = CAUSES[run.cause];
-    const mk = ([agent, system, action, result, tone], ms) => ({ agent, system, action, result, tone, ms });
+    const mk = ([agent, system, action, result, tone], ms) => ({ agent, system, action, result, tone, ms, plant: run.plant });
     return [
       mk(c.steps[0], 700), mk(c.steps[1], 800),
       mk(['Orquestador', 'Registro de activos', `Inventariar lo que se para en ${p.name}`, `${p.lines} líneas y ${p.plcs} autómatas`], 700),

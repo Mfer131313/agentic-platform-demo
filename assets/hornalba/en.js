@@ -959,7 +959,7 @@ Acciones ¦ Actions
 Escrituras en PLC, órdenes de trabajo, reservas y avisos se simulan y no salen de este navegador. Todo queda en el registro de auditoría de la sesión y se borra con «Reiniciar demo». ¦ PLC writes, work orders, reservations and alerts are simulated and never leave this browser. Everything goes to the session audit log and is cleared with “Reset demo”.
 Conectores ¦ Connectors
 Seguridad industrial ¦ Industrial safety
-En la propuesta que representa la demo, los agentes nunca escriben en la lógica ni en los sistemas de seguridad del PLC. Solo pueden cambiar consignas de una lista cerrada, dentro de límites, con aprobación humana y a través del equipo edge de la planta. ¦ In the approach shown here, agents never write to PLC logic or safety systems. They may only change setpoints from a closed list, within limits, with human approval and through the plant’s edge device.
+En la propuesta que representa la demo, los agentes nunca escriben en la lógica ni en los sistemas de seguridad del PLC. Solo pueden cambiar consignas de una lista cerrada, dentro de límites, con aprobación humana, por OPC UA y a través de la pasarela vNode de la planta. ¦ In the approach shown here, agents never write to PLC logic or safety systems. They may only change setpoints from a closed list, within limits, with human approval, over OPC UA and through the plant’s vNode gateway.
 Modelo de lenguaje ¦ Language model
 Esta página no llama a ningún modelo: las respuestas están preparadas. En un piloto, el modelo lo elige Hornalba y la plataforma se instala en su infraestructura. ¦ This page calls no model: answers are prepared. In a pilot, Hornalba chooses the model and the platform is installed on its infrastructure.
 Versión 2.1 · 26/11/2026 · preparado por MFM ¦ Version 2.1 · 26/11/2026 · prepared by MFM
@@ -1755,6 +1755,20 @@ Ningún aviso automático durante el aprendizaje ¦ No automatic alerts during l
 sin efectos reales ¦ no real effects
 Corte o pico de precio: energía, frío, producción y turnos · 13 plantas ¦ Power cut or price spike: energy, cold, production and shifts · 13 plants
 Alcance: 13 plantas ¦ Scope: 13 plants
+La pasarela vNode de Valdecierzo recibe por OPC UA la consigna ⟦0⟧ % y verifica la lectura de vuelta ¦ The Valdecierzo vNode gateway receives the ⟦0⟧% setpoint over OPC UA and verifies the read-back
+Pasarela vNode ¦ vNode gateway
+Broker MQTT ¦ MQTT broker
+Pasarela vNode en cada planta ¦ vNode gateway in every plant
+Drivers nativos: S7, EtherNet/IP, Modbus y OPC UA ¦ Native drivers: S7, EtherNet/IP, Modbus and OPC UA
+Publica en el broker MQTT con TLS ¦ Publishes to the MQTT broker over TLS
+Store & forward si cae la red ¦ Store & forward if the network drops
+Consignas por OPC UA con aprobación ¦ Setpoints over OPC UA with approval
+Tema MQTT ¦ MQTT topic
+Nodo OPC UA ¦ OPC UA node
+Acceso de los agentes ¦ Agent access
+Lectura por MQTT; consignas autorizadas por OPC UA con aprobación ¦ Read over MQTT; authorised setpoints over OPC UA with approval
+vNode, MQTT, OPC UA, Siemens S7, EtherNet/IP, Modbus TCP, SAP PM, MES, SCADA y Microsoft 365 son conectores de demostración, igual que los de compras, almacén, laboratorio, transporte, clientes, ciberseguridad, energía y personal que usan las automatizaciones. En un proyecto real, los sistemas se confirman en el descubrimiento. ¦ vNode, MQTT, OPC UA, Siemens S7, EtherNet/IP, Modbus TCP, SAP PM, MES, SCADA and Microsoft 365 are demonstration connectors, as are the purchasing, warehouse, laboratory, transport, customer, cybersecurity, energy and HR ones used by the automations. In a real project, the systems are confirmed during discovery.
+vNode es un producto real de terceros (pasarela de PLC a MQTT). La demo simula su comportamiento con lo que describe su web; instancias, temas y valores son inventados. La escritura de consignas a través de vNode está por confirmar con el fabricante. ¦ vNode is a real third-party product (PLC-to-MQTT gateway). The demo simulates its behaviour from what its website describes; instances, topics and values are made up. Writing setpoints through vNode is to be confirmed with the vendor.
 Rosquillas ¦ Doughnuts
 Trenzas ¦ Braids
 Cambiar de industria ¦ Switch industry

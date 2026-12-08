@@ -105,3 +105,11 @@ capa de agentes. Reutiliza el núcleo (`assets/js/core.js`) y vive en `assets/ho
 Añade un orquestador de agentes con tres escenarios (rotura de stock, pedido de hostelería y oferta de fin de semana),
 una consola técnica simulada de cada llamada y la capa agéntica con su catálogo de servicios. Vive en `assets/valdelinde/`;
 reutiliza el núcleo y las escenas de `assets/js/`. Español e inglés.
+
+## Automoción: calidad y coste en planta (Levante Motor Valencia)
+
+`automocion.html` es la consola de una planta ficticia de automoción en Valencia, orientada al coste y a los procesos de producción. Mantiene las ocho
+escenas comunes (alarma de suciedad en pintura con visión artificial, reclamación con G8D, simulacro de campaña de servicio por lote de perfiles, cuestionario
+de autoevaluación de planta, procedimientos con citas…) y añade tres escenas propias: calidad predictiva (alerta de una plataforma de datos en un robot de soldadura),
+auditoría continua de autómatas (consigna de par cambiada sin orden de cambio) y coste de calidad con las palancas de robótica, fabricación aditiva, visión artificial y AGV.
+Vive en `assets/automocion/` (paquete de datos en `pack/` y escenas propias en `scenes-automocion.js`) y reutiliza el núcleo. Solo en español.

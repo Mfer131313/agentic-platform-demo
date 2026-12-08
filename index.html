@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Agentic Platform por industria</title>
-  <meta name="description" content="Doce consolas de Agentic Platform por industria con casos resueltos por agentes, desde maquinaria industrial y banca hasta una red global de plantas con datos de PLC y una capa agéntica sobre AS400. Datos sintéticos preparados por MFM.">
+  <meta name="description" content="Trece consolas de Agentic Platform por industria con casos resueltos por agentes, desde maquinaria industrial y banca hasta una red global de plantas con datos de PLC y una capa agéntica sobre AS400. Datos sintéticos preparados por MFM.">
   <meta name="theme-color" content="#344E45">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='6' fill='%23344E45'/%3E%3Cpath d='M8.5 8.5 17.5 13 8.5 17.5' fill='none' stroke='%23EEF3F1' stroke-width='1.6'/%3E%3Ccircle cx='8.5' cy='8.5' r='2.6' fill='%23EEF3F1'/%3E%3Ccircle cx='17.5' cy='13' r='2.6' fill='%23EEF3F1'/%3E%3Ccircle cx='8.5' cy='17.5' r='2.6' fill='%23EEF3F1'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -67,6 +67,7 @@
   <script src="assets/js/industries/norel/meta.js"></script>
   <script src="assets/js/industries/fruta/meta.js"></script>
   <script src="assets/js/industries/hornalba/meta.js"></script>
+  <script src="assets/automocion/pack/meta.js"></script>
   <script src="assets/js/industries/valdelinde/meta.js"></script>
   <script src="assets/js/industries/maquinaria/en/meta.js"></script>
   <script src="assets/js/industries/banca/en/meta.js"></script>
@@ -92,8 +93,8 @@
   <main class="wrap">
     <section class="hero">
       <div class="kicker" data-t="kicker">Demostración por industria</div>
-      <h1 data-t="h1">La misma plataforma de agentes, en doce consolas</h1>
-      <p class="lead" data-t="lead">Once consolas repiten las ocho escenas de la demo de Congelados de Navarra con los sistemas, la normativa y los casos de su sector; la de supermercados sobre AS400 añade un orquestador de agentes y su capa agéntica. La de gestión global de plantas tiene pantallas propias: máquinas y PLC, mantenimiento y continuidad. Los escenarios y los datos son de demostración, y todo se ejecuta en el navegador sin tocar sistemas reales.</p>
+      <h1 data-t="h1">La misma plataforma de agentes, en trece consolas</h1>
+      <p class="lead" data-t="lead">Once consolas repiten las ocho escenas de la demo de Congelados de Navarra con los sistemas, la normativa y los casos de su sector; la de supermercados sobre AS400 añade un orquestador de agentes y su capa agéntica; la de Levante Motor Valencia añade tres escenas propias (calidad predictiva, auditoría de autómatas y coste de calidad). La de gestión global de plantas tiene pantallas propias: máquinas y PLC, mantenimiento y continuidad. Los escenarios y los datos son de demostración, y todo se ejecuta en el navegador sin tocar sistemas reales.</p>
       <ul class="scenes" id="scenes" aria-label="Escenas de cada consola">
         <li>Resumen del turno</li><li>De palabras a workflow</li><li>Alarma con aprobación humana</li><li>Reclamación de cliente</li><li>Simulacro de trazabilidad</li><li>Cuestionario de cliente</li><li>Procedimientos con citas</li><li>Cómo encaja Agentic Platform</li>
       </ul>
@@ -171,6 +172,12 @@
           ['Alarma', 'Mural de lácteos de una tienda por encima de 5 °C: bloqueo de venta tras la aprobación de Calidad'],
           ['Reclamación', 'Fragmento de vidrio en un tarro de marca propia: traza del lote, informe 8D y respuesta al consumidor']
         ],
+        automocion: [
+          ['Alarma', 'Suciedad en acabado de una cabina de pintura detectada por visión artificial: 38 carrocerías retenidas y 64.900 € de coste en riesgo'],
+          ['Reclamación', 'Entrada de agua en una Meridia entregada en Murcia: traza del VIN hasta un lote de perfiles de 1.370 vehículos y G8D'],
+          ['Calidad predictiva', 'Alerta de Atalaya en un robot de soldadura: cambio de electrodos planificado y 86.130 € de parada evitada'],
+          ['Autómata y coste', 'Consigna de par cambiada en un PLC sin orden de cambio y cuadro de coste de calidad con las palancas de robótica, aditiva, visión y AGV']
+        ],
         hornalba: [
           ['Alarma', 'Vibración en el congelador espiral de la línea 3 de Valdecierzo: diagnóstico y aprobación'],
           ['Reclamación', 'Croissants pegados con hielo: los datos del PLC del día de fabricación explican la causa'],
@@ -245,6 +252,12 @@
           ['Alarm', 'A store dairy multideck above 5 °C: sales block after Quality approval'],
           ['Complaint', 'Glass fragment in an own-brand jar: lot trace, 8D report and reply to the consumer']
         ],
+        automocion: [
+          ['Alarm', 'Dirt in the finish of a paint booth caught by machine vision: 38 bodies on hold and €64,900 of cost at risk'],
+          ['Complaint', 'Water ingress in a Meridia delivered in Murcia: VIN trace to a seal lot in 1,370 vehicles and G8D'],
+          ['Predictive quality', 'Atalaya alert on a welding robot: electrode change planned and €86,130 of downtime avoided'],
+          ['PLC and cost', 'Torque setpoint changed in a PLC without a change order, and a cost-of-quality board with robotics, additive, vision and AGV levers']
+        ],
         hornalba: [
           ['Alarm', 'Vibration on the Valdecierzo line 3 spiral freezer: diagnosis and approval'],
           ['Complaint', 'Croissants stuck together with ice: PLC data from the production day explains why'],
@@ -255,8 +268,8 @@
       var T = {
         es: { scenes: ['Resumen del turno', 'De palabras a workflow', 'Alarma con aprobación humana', 'Reclamación de cliente', 'Simulacro de trazabilidad', 'Cuestionario de cliente', 'Procedimientos con citas', 'Cómo encaja Agentic Platform'], conn: 'Conectores', open: 'Abrir la consola de ' },
         en: { scenes: ['Shift summary', 'From words to workflow', 'Alarm with human approval', 'Customer complaint', 'Traceability drill', 'Customer questionnaire', 'Procedures with citations', 'How Agentic Platform fits'], conn: 'Connectors', open: 'Open the console for ',
-          sub: 'MFM agent platform', kicker: 'Demo by industry', h1: 'One agent platform, twelve consoles',
-          lead: 'Eleven consoles repeat the eight scenes of the Congelados de Navarra demo with the systems, regulations and cases of their sector; the AS400 grocery one adds an agent orchestrator and its agentic layer. The global plant management one has its own screens: machines and PLCs, maintenance and continuity. Scenarios and data are for demonstration, and everything runs in the browser without touching real systems.',
+          sub: 'MFM agent platform', kicker: 'Demo by industry', h1: 'One agent platform, thirteen consoles',
+          lead: 'Eleven consoles repeat the eight scenes of the Congelados de Navarra demo with the systems, regulations and cases of their sector; the AS400 grocery one adds an agent orchestrator and its agentic layer; the Levante Motor Valencia one adds three plant-specific scenes (predictive quality, PLC audit and cost of quality). The global plant management one has its own screens: machines and PLCs, maintenance and continuity. Scenarios and data are for demonstration, and everything runs in the browser without touching real systems.',
           ref: 'Reference demo: Congelados de Navarra, frozen food.', refa: 'Open the original demo ↗',
           foot: 'Synthetic demo data prepared by MFM. Actions (holds, notices, publications) are simulated and stay in this browser only.' }
       };
@@ -274,7 +287,7 @@
         b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === LANG));
         b.addEventListener('click', function () { try { localStorage.setItem('agentic-ind-lang', b.getAttribute('data-lang')); } catch (e) { /* */ } location.search = '?lang=' + b.getAttribute('data-lang'); });
       });
-      var ORDER = ['maquinaria', 'banca', 'retail', 'cerveceria', 'abogados', 'congelados', 'autopista', 'alarmas', 'norel', 'fruta', 'hornalba', 'valdelinde'];
+      var ORDER = ['maquinaria', 'banca', 'retail', 'cerveceria', 'abogados', 'congelados', 'autopista', 'alarmas', 'norel', 'fruta', 'automocion', 'hornalba', 'valdelinde'];
       var P = window.AGENTIC_INDUSTRIES || {};
       var PE = window.AGENTIC_INDUSTRIES_EN || {};
       var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };

@@ -1,0 +1,3 @@
+/* Levante Motor Valencia · solo en español: se oculta el selector de idioma. */
+[data-language="en"] { display: none; }
+.language-switch:has([data-language="es"]):not(.model-switch) { display: none; }

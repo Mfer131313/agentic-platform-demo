@@ -66,6 +66,7 @@
       }).join('')
         /* Consolas con página propia (fuera de consola.html) */
         + `<a class="ws-opt" role="listitem" href="hornalba.html"><span class="ws-avatar" style="background:#8A4B2A">HB</span><span class="ws-text"><span class="ws-name">${EN ? 'Frozen dough and global plants' : 'Masas congeladas y plantas globales'}</span><span class="ws-sub">Hornalba</span></span></a>`
+        + `<a class="ws-opt" role="listitem" href="automocion.html"><span class="ws-avatar" style="background:#1F4E8C">LM</span><span class="ws-text"><span class="ws-name">${EN ? 'Automotive plant: quality and cost' : 'Automoción: calidad y coste en planta'}</span><span class="ws-sub">Levante Motor Valencia</span></span></a>`
         + `<a class="ws-opt" role="listitem" href="valdelinde.html"><span class="ws-avatar" style="background:#274C77">VD</span><span class="ws-text"><span class="ws-name">${EN ? 'Grocery retail on AS400' : 'Supermercados sobre AS400'}</span><span class="ws-sub">Valdelinde</span></span></a>`
         + `<a class="ws-opt ws-all" role="listitem" href="index.html"><span class="ws-text"><span class="ws-sub">${EN ? 'See all industries' : 'Ver todas las industrias'}</span></span></a>`;
     }
